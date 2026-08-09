@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Simulador de Terremotos</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- MapLibre -->
+    <link
+        href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+    <!-- Mapa -->
+    <div id="map"></div>
+
+
+    <!-- Panel de control -->
+    <div id="panel-control">
+
+        <h1>Simulador de Terremotos</h1>
+
+
+        <!-- Magnitud -->
+
+        <div class="seccion">
+
+            <label for="magnitud">
+                Magnitud
+            </label>
+
+            <input
+                type="number"
+                id="magnitud"
+                placeholder="Ej: 7,5"
+                step="0.1"
+            >
+
+        </div>
+
+
+        <!-- Epicentro -->
+
+        <div class="seccion">
+
+            <h2>Epicentro</h2>
+
+            <div class="coordenada">
+                <span>Latitud:</span>
+                <span id="latitud">—</span>
+            </div>
+
+            <div class="coordenada">
+                <span>Longitud:</span>
+                <span id="longitud">—</span>
+            </div>
+
+        </div>
+
+
+        <!-- Intensidad VI -->
+
+        <div class="seccion modelo">
+
+            <h2>Intensidad VI</h2>
+
+            <label for="tipo-vi">
+                El resultado representa:
+            </label>
+
+            <select id="tipo-vi">
+
+                <option value="radio">
+                    Radio (km)
+                </option>
+
+                <option value="diametro">
+                    Diámetro (km)
+                </option>
+
+                <option value="area">
+                    Área (km²)
+                </option>
+
+            </select>
+
+
+            <label for="formula-vi">
+                f(M) =
+            </label>
+
+            <input
+                type="text"
+                id="formula-vi"
+                placeholder="Ej: 100 * 2^(M - 5)"
+            >
+
+        </div>
+
+
+        <!-- Intensidad VIII -->
+
+        <div class="seccion modelo">
+
+            <h2>Intensidad VIII</h2>
+
+            <label for="tipo-viii">
+                El resultado representa:
+            </label>
+
+            <select id="tipo-viii">
+
+                <option value="radio">
+                    Radio (km)
+                </option>
+
+                <option value="diametro">
+                    Diámetro (km)
+                </option>
+
+                <option value="area">
+                    Área (km²)
+                </option>
+
+            </select>
+
+
+            <label for="formula-viii">
+                f(M) =
+            </label>
+
+            <input
+                type="text"
+                id="formula-viii"
+                placeholder="Ej: 50 * 2^(M - 5)"
+            >
+
+        </div>
+
+
+        <!-- Botón -->
+
+        <button id="boton-simular" disabled>
+            SIMULAR
+        </button>
+
+    </div>
+
+
+<!-- MapLibre -->
+
+<script src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js"></script>
+
+
+<!-- math.js -->
+
+<script src="https://unpkg.com/mathjs@14.0.1/lib/browser/math.js"></script>
+
+
+<!-- Turf.js -->
+
+<script src="https://unpkg.com/@turf/turf@7.2.0/turf.min.js"></script>
+
+
+<!-- Nuestro JavaScript -->
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
