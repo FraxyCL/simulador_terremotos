@@ -16,15 +16,92 @@
 </head>
 
 <body>
+    
 
     <!-- Mapa -->
     <div id="map"></div>
 
+    <!-- Información de autores -->
 
-    <!-- Panel de control -->
-    <div id="panel-control">
+<div id="informacion-autores">
+
+    <strong>Autores</strong>
+
+    <p>
+        Desarrollado por Bastian Vergara, Alvaro Soto y Michael Núñez. Licenciados/Estudiantes de PLEMC.
+    </p>
+
+    <p>
+        Proyecto desarrollado para la tesis y feria VIME 2026.
+    </p>
+
+</div>
+
+
+<!-- Panel de control -->
+<div id="panel-control">
+
+    <!-- ==================================================
+         PESTAÑAS
+         ================================================== -->
+
+    <div class="pestanas">
+
+        <button
+            id="pestana-simulador"
+            class="pestana activa"
+            type="button"
+        >
+            Simulador
+        </button>
+
+        <button
+            id="pestana-distancias"
+            class="pestana"
+            type="button"
+        >
+            Distancias
+        </button>
+
+    </div>
+
+
+    <!-- ==================================================
+         CONTENIDO: SIMULADOR
+         ================================================== -->
+
+    <div
+        id="contenido-simulador"
+        class="contenido-pestana activo"
+    >
 
         <h1>Simulador de Terremotos</h1>
+
+        <!-- Visualización del mapa -->
+
+<div class="seccion">
+
+    <label for="tipo-mapa">
+        Visualización del mapa
+    </label>
+
+    <select id="tipo-mapa">
+
+        <option value="streets" selected>
+            Mapa
+        </option>
+
+        <option value="satellite">
+            Satélite
+        </option>
+
+        <option value="hybrid">
+            Satélite + etiquetas
+        </option>
+
+    </select>
+
+</div>
 
 
         <!-- Magnitud -->
@@ -52,13 +129,19 @@
             <h2>Epicentro</h2>
 
             <div class="coordenada">
+
                 <span>Latitud:</span>
+
                 <span id="latitud">—</span>
+
             </div>
 
             <div class="coordenada">
+
                 <span>Longitud:</span>
+
                 <span id="longitud">—</span>
+
             </div>
 
         </div>
@@ -68,7 +151,7 @@
 
         <div class="seccion modelo">
 
-            <h2>Intensidad VI</h2>
+            <h2>Intensidad VI 🟠</h2>
 
             <label for="tipo-vi">
                 El resultado representa:
@@ -108,7 +191,7 @@
 
         <div class="seccion modelo">
 
-            <h2>Intensidad VIII</h2>
+            <h2>Intensidad VIII 🔴</h2>
 
             <label for="tipo-viii">
                 El resultado representa:
@@ -144,13 +227,96 @@
         </div>
 
 
-        <!-- Botón -->
+        <!-- Botón Simular -->
 
-        <button id="boton-simular" disabled>
+        <button
+            id="boton-simular"
+            disabled
+        >
             SIMULAR
         </button>
 
     </div>
+
+
+    <!-- ==================================================
+         CONTENIDO: DISTANCIAS
+         ================================================== -->
+
+    <div
+        id="contenido-distancias"
+        class="contenido-pestana"
+    >
+
+        <h1>Cálculo de distancias</h1>
+
+
+        <div class="seccion">
+
+            <p class="instruccion-medicion">
+                Presiona "Medir distancia" y selecciona
+                dos puntos sobre el mapa.
+            </p>
+
+
+            <button
+                id="boton-medir"
+                type="button"
+            >
+                MEDIR DISTANCIA
+            </button>
+
+        </div>
+
+
+        <!-- Puntos -->
+
+        <div class="seccion">
+
+            <div class="coordenada">
+
+                <span>Punto 1:</span>
+
+                <span id="punto-1">—</span>
+
+            </div>
+
+            <div class="coordenada">
+
+                <span>Punto 2:</span>
+
+                <span id="punto-2">—</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- Calcular -->
+
+        <div class="seccion">
+
+            <button
+                id="boton-calcular-distancia"
+                type="button"
+                disabled
+            >
+                CALCULAR DISTANCIA
+            </button>
+
+
+            <div
+                id="resultado-distancia"
+                class="resultado-medicion"
+            >
+                Distancia: —
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
 
 
 <!-- MapLibre -->
